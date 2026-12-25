@@ -28,7 +28,7 @@ Usage:
     --model openai
 
 Flags:
-  --model <openai|anthropic|gemini|ollama>
+  --model <openai|anthropic|gemini|telnyx|ollama>
   --productivity <yes|no>              scheduled reminders/wake-ups + Google digests once connected
   --dir <path>                        target directory (default: current directory)
   --yes, -y                           accept defaults for any omitted step

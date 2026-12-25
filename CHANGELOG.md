@@ -2,6 +2,10 @@
 
 ## 0.2.0 (unreleased)
 
+### @wappy_ai/create-agent
+- **Telnyx is a model choice in the installer** (`--model telnyx`). The generated project uses
+  `@ai-sdk/openai-compatible` and reads `TELNYX_API_KEY` (model override: `TELNYX_MODEL`).
+
 ### @wappy_ai/harness
 - **Hybrid recall.** `createKnowledge({ embed, hybrid: true })` ranks by keywords and vectors and merges
   the two by position, so one search finds exact codes and names as well as paraphrases and other

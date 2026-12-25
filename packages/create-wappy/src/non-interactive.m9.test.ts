@@ -63,7 +63,7 @@ describe("errors", () => {
   });
 
   test("an unrecognized --model value is a parse error", () => {
-    expect(errors({ model: "cohere", memory: "local", productivity: "no" })).toEqual(['--model must be one of openai|anthropic|gemini|ollama, got "cohere".']);
+    expect(errors({ model: "cohere", memory: "local", productivity: "no" })).toEqual(['--model must be one of openai|anthropic|gemini|telnyx|ollama, got "cohere".']);
   });
 
   test("an unrecognized --memory value is a parse error", () => {

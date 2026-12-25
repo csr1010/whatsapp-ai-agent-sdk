@@ -28,7 +28,7 @@ export interface NonInteractiveFlags {
 export type NonInteractiveResult = { ok: true; answers: CompleteInterviewAnswers } | { ok: false; errors: string[] };
 
 function isModelProvider(v: string): v is ModelProvider {
-  return v === "openai" || v === "anthropic" || v === "gemini" || v === "ollama";
+  return v === "openai" || v === "anthropic" || v === "gemini" || v === "telnyx" || v === "ollama";
 }
 
 /** One step's raw-flag-to-typed-answer mapping. `undefined` = the flag wasn't given; a pushed error
@@ -39,7 +39,7 @@ function resolveStepAnswer(step: InterviewStepId, flags: NonInteractiveFlags, er
     case "model": {
       if (flags.model === undefined) return undefined;
       if (!isModelProvider(flags.model)) {
-        errors.push(`--model must be one of openai|anthropic|gemini|ollama, got "${flags.model}".`);
+        errors.push(`--model must be one of openai|anthropic|gemini|telnyx|ollama, got "${flags.model}".`);
         return undefined;
       }
       return { provider: flags.model };
