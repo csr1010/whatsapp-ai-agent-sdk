@@ -10,8 +10,8 @@ code. If you're a coding agent working in this repo, start here before touching 
 - **Package manager / monorepo:** pnpm workspaces + Turborepo. `pnpm -w -r build/test` runs every
   package; `pnpm gate <n>` runs the cumulative test/lint/typecheck/coverage gate (see
   `scripts/gate.mjs`).
-- **Model layer:** the Vercel AI SDK (`ai`), provider-agnostic (OpenAI, Anthropic, Gemini, or fully
-  local Ollama). Nothing in this repo is hardcoded to one provider.
+- **Model layer:** the Vercel AI SDK (`ai`), provider-agnostic (OpenAI, Anthropic, Gemini, Telnyx, or
+  fully local Ollama). Nothing in this repo is hardcoded to one provider.
 - **Storage:** LibSQL (a SQLite-compatible engine with `@libsql/client`), one local file by default.
   Memory, the session profile, and RAG all share this one engine on purpose, not three different
   storage systems.

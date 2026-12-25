@@ -31,7 +31,7 @@
  * rather than carrying a cursor that could drift out of sync after `goBack`.
  */
 
-export type ModelProvider = "openai" | "anthropic" | "gemini" | "ollama";
+export type ModelProvider = "openai" | "anthropic" | "gemini" | "telnyx" | "ollama";
 export interface ModelAnswer {
   provider: ModelProvider;
 }
@@ -81,6 +81,7 @@ const QUESTIONS: Record<InterviewStepId, InterviewQuestionMeta> = {
       { value: "openai", label: "OpenAI" },
       { value: "anthropic", label: "Anthropic" },
       { value: "gemini", label: "Gemini" },
+      { value: "telnyx", label: "Telnyx" },
       { value: "ollama", label: "Local Ollama" },
     ],
   },

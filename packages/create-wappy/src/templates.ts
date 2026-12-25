@@ -87,6 +87,16 @@ function modelSetup(provider: ModelProvider): ModelSetup {
         constructorExpr: 'google(process.env.GEMINI_MODEL ?? "gemini-2.0-flash")',
         envVars: [{ name: "GOOGLE_GENERATIVE_AI_API_KEY", required: true, group: "Model", description: "Google AI Studio API key — create one at https://aistudio.google.com/apikey" }],
       };
+    case "telnyx":
+      // Telnyx serves an OpenAI-compatible API, so it goes through the AI SDK's generic provider.
+      // supportsStructuredOutputs sends the reply schema to the model instead of bare JSON mode. Not
+      // every Telnyx model accepts that schema (some answer 422), so check before changing the default.
+      return {
+        importLine: 'import { createOpenAICompatible } from "@ai-sdk/openai-compatible";',
+        constructorExpr:
+          'createOpenAICompatible({ name: "telnyx", baseURL: "https://api.telnyx.com/v2/ai/openai", apiKey: process.env.TELNYX_API_KEY, supportsStructuredOutputs: true })(process.env.TELNYX_MODEL ?? "deepseek-ai/DeepSeek-V4.1-Flash-1214")',
+        envVars: [{ name: "TELNYX_API_KEY", required: true, group: "Model", description: "Telnyx API key. Create one at https://portal.telnyx.com/#/app/api-keys. TELNYX_MODEL overrides the default model; it must accept JSON schema output." }],
+      };
     case "ollama":
       return {
         importLine: 'import { ollama } from "ollama-ai-provider";',
@@ -309,6 +319,9 @@ const THIRD_PARTY_VERSIONS: Record<ModelProvider, { pkg: string; range: string }
   openai: { pkg: "@ai-sdk/openai", range: "^2.0.0" },
   anthropic: { pkg: "@ai-sdk/anthropic", range: "^2.0.0" },
   gemini: { pkg: "@ai-sdk/google", range: "^2.0.0" },
+  // Pinned to the release built on the same @ai-sdk/provider as @wappy_ai/harness's "ai" pin; a
+  // newer one does not type-check against createVercelModel.
+  telnyx: { pkg: "@ai-sdk/openai-compatible", range: "3.0.53" },
   ollama: { pkg: "ollama-ai-provider", range: "^1.2.0" },
 };
 

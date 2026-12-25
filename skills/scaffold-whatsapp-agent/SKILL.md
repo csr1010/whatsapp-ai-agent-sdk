@@ -27,7 +27,7 @@ npm create @wappy_ai/agent
 
 This runs a short interactive interview with three questions, in this order:
 
-1. **Model provider** — `openai`, `anthropic`, `gemini`, or `ollama` (fully local, no API key).
+1. **Model provider** — `openai`, `anthropic`, `gemini`, `telnyx`, or `ollama` (fully local, no API key).
 2. **Memory backend** — `local` (SQLite/LibSQL, no account, BM25 keyword search) or `cognee`
    (a self-hosted or cloud knowledge-graph service for retrieval; needs its own running instance).
 3. **Productivity agent** — optionally include a sample Gmail/Calendar assistant that answers
@@ -42,7 +42,7 @@ prompts interactively:
 npm create @wappy_ai/agent -- --yes --model anthropic --memory local --productivity no --dir my-agent
 ```
 
-Flags: `--model <openai|anthropic|gemini|ollama>`, `--memory <local|cognee>`,
+Flags: `--model <openai|anthropic|gemini|telnyx|ollama>`, `--memory <local|cognee>`,
 `--productivity <yes|no>`, `--dir <path>` (target directory, default: current directory), `--yes`
 (skip confirmation), `--help`.
 

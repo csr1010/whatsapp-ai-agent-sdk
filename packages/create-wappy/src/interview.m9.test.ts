@@ -43,7 +43,7 @@ describe("the interview asks only what changes the generated code, and never a c
       expect(q.step).toBe(step);
       expect(q.choices?.length).toBeGreaterThan(0);
     }
-    expect(questionFor("model").choices?.map((c) => c.value)).toEqual(["openai", "anthropic", "gemini", "ollama"]);
+    expect(questionFor("model").choices?.map((c) => c.value)).toEqual(["openai", "anthropic", "gemini", "telnyx", "ollama"]);
     expect(questionFor("memory").choices?.map((c) => c.value)).toEqual(["local", "cognee"]);
     expect(questionFor("productivity").choices?.map((c) => c.value)).toEqual(["no", "yes"]);
   });
